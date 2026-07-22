@@ -1,0 +1,126 @@
+{
+  "name": "format-converter",
+  "displayName": "Format Converter",
+  "description": "Convert naming conventions, color codes, and CSS units with ease.",
+  "version": "0.0.1",
+  "publisher": "format-converter",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "icon": "icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "formatConverter.convertNaming",
+        "title": "Convert Naming...",
+        "category": "Format Converter"
+      },
+      {
+        "command": "formatConverter.convertColor",
+        "title": "Convert Color...",
+        "category": "Format Converter"
+      },
+      {
+        "command": "formatConverter.convertCssUnit",
+        "title": "Convert CSS Units...",
+        "category": "Format Converter"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "formatConverter.submenu",
+          "group": "1_modification"
+        }
+      ],
+      "formatConverter.submenu": [
+        {
+          "command": "formatConverter.convertNaming",
+          "group": "1_naming"
+        },
+        {
+          "command": "formatConverter.convertColor",
+          "group": "2_color"
+        },
+        {
+          "command": "formatConverter.convertCssUnit",
+          "group": "3_unit"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "formatConverter.submenu",
+        "label": "Format Converter"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "formatConverter.convertNaming",
+        "key": "alt+shift+n",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "formatConverter.convertColor",
+        "key": "alt+shift+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "formatConverter.convertCssUnit",
+        "key": "alt+shift+u",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Format Converter",
+      "properties": {
+        "formatConverter.rootFontSize": {
+          "type": "number",
+          "default": 16,
+          "description": "Root font size in px (used for rem conversion)"
+        },
+        "formatConverter.parentFontSize": {
+          "type": "number",
+          "default": 16,
+          "description": "Parent font size in px (used for em conversion)"
+        },
+        "formatConverter.viewportWidth": {
+          "type": "number",
+          "default": 1920,
+          "description": "Viewport width in px (used for vw conversion)"
+        },
+        "formatConverter.viewportHeight": {
+          "type": "number",
+          "default": 1080,
+          "description": "Viewport height in px (used for vh conversion)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package --no-dependencies",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.0",
+    "sharp": "^0.35.3",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "dependencies": {
+    "change-case": "^5.4.0",
+    "color-convert": "^2.0.1"
+  }
+}
